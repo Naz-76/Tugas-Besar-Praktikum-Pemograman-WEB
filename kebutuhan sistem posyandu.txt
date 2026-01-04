@@ -1,0 +1,67 @@
+Berdasarkan analisis saya terhadap jurnal Posyandu yang Anda berikan, sistem ini memiliki kebutuhan fungsional yang cukup spesifik untuk operasional di lapangan. Mari kita bedah kebutuhan sistemnya secara terstruktur dengan gaya "Modul Pelajaran" sebelum kita masuk ke tahap koding.
+
+Berikut adalah hasil analisis kebutuhan sistem (System Requirements) berdasarkan jurnal:
++1
+
+1. Kebutuhan Pengguna (User Roles)
+Sistem ini dirancang untuk melayani dua jenis pengguna utama:
+
+
+Administrator (Kader Posyandu): Memiliki akses penuh untuk menginput data, mengelola kegiatan posyandu, dan mencetak laporan.
+
+
+User (Ibu Balita): Dapat memantau data tumbuh kembang anak mereka dan mengakses informasi yang tersedia.
+
+2. Kebutuhan Data (Data Master & Transaksi)
+Dari struktur tabel di jurnal, kita perlu menyiapkan beberapa entitas data utama:
+
+A. Data Master (Data Induk):
+
+
+Data Anak: NIK, Nama, Tempat/Tanggal Lahir, Jenis Kelamin, dan Nama Ibu.
++4
+
+
+Data Ibu: NIK Ibu, Nama Ibu, Alamat, dan Nomor Telepon.
++4
+
+
+Data Petugas: Nama Petugas, Jabatan, dan Alamat.
++3
+
+
+Data Vaksin: Jenis/Nama Vaksin dan stok yang tersedia.
++2
+
+B. Data Transaksi (Data yang Berulang):
+
+
+Data Penimbangan: Mencatat riwayat Berat Badan, Tinggi Badan, dan Cara Ukur.
++3
+
+
+Laporan Imunisasi: Mencatat riwayat pemberian vaksin kepada anak pada waktu tertentu.
++2
+
+3. Alur Kerja Sistem (Workflow)
+Sistem ini tidak hanya sekadar menyimpan data, tetapi harus bisa melakukan proses berikut:
+
+
+Registrasi: Kader menginput data Balita dan Ibu.
++1
+
+
+Monitoring: Setiap bulan, Kader menginput hasil timbangan dan tinggi badan di halaman penimbangan.
+
+
+Rekapitulasi: Sistem menggabungkan data identitas anak dengan hasil timbangan untuk menghasilkan laporan bulanan.
+
+4. Analisis Perbaikan (Versi Laravel)
+Meskipun kita mengikuti jurnal, kita akan melakukan perbaikan logika agar sesuai dengan praktik terbaik yang diajarkan di modul Anda:
+
+
+Integrasi Data: Di jurnal, tabel data_penimbangan dan laporan_imunisasi mencatat ulang Nama Anak, NIK, dan Alamat. Di Laravel nanti, kita cukup menggunakan id_anak, sehingga jika alamat anak berubah, kita hanya perlu mengubahnya di satu tempat saja.
++4
+
+
+Tipe Data Numerik: Jurnal menggunakan VARCHAR untuk Berat Badan. Kita akan menggunakan decimal (seperti di modul sebelumnya) agar angka tersebut bisa diolah menjadi grafik atau perhitungan rata-rata.
